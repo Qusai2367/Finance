@@ -1,0 +1,155 @@
+
+import AuthContextProvider from "../context/AuthContext";
+import { Mail, Lock, Eye, EyeOff } from "feather-icons-react";
+import Header from "../Components/Header/Header";
+import { useContext, useState } from "react";
+
+const Login = () => {
+    const { login } = useContext(AuthContextProvider);
+    const [showPassword, setShowPassword] = useState(false);
+    const [formData, setFormData] = useState({
+        email: "",
+        password: "",
+    });
+
+    const handleInputChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
+
+    const handlePasswordEye = () => {
+        setShowPassword(!showPassword);
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        login();
+    };
+
+    return (
+        <div className="spacing min-h-screen flex flex-col">
+            <div className="flex-1">
+                <Header caption="Login" />
+
+                <div className="mt-8">
+                    <h1 className="text-3xl font-bold text-black">
+                        Welcome Again!
+                    </h1>
+                    <p className="mt-5 t-secondary leading-6">
+                        To continue you must verify your data. Enter your
+                        credentials to continue.
+                    </p>
+
+                    <div className="mt-8 flex justify-around flex-col">
+                        <form className="space-y-6">
+                            {/* Email Input */}
+                            <div className="relative">
+                                <label className="absolute top-4 left-19 px-2  t-secondary z-10">
+                                    Email
+                                </label>
+                                <div className="relative">
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        value={formData.email}
+                                        onChange={handleInputChange}
+                                        placeholder="Enter your email"
+                                        className="add-line bg-gray-100 w-full pl-20 pr-20 pt-12 pb-6 rounded-2xl border-2 border-transparent focus:border-blue-500 focus:outline-none transition-colors"
+                                        required
+                                    />
+                                    <span className="absolute left-7 top-1/2 -translate-y-1/2 t-gray-3">
+                                        <Mail size={23} className="t-color-2" />
+                                    </span>
+
+                                    {/* Vertical line separator */}
+                                    <div className="absolute left-16 top-3 bottom-3 w-px bg-color-2"></div>
+                                </div>
+                            </div>
+
+                            {/* Password Input */}
+                            <div className="relative">
+                                <label className="absolute top-4 left-19 px-2  t-secondary z-10">
+                                    Password
+                                </label>
+                                <div className="relative">
+                                    <input
+                                        type={showPassword ? "text" : "password"}
+                                        name="password"
+                                        placeholder="Enter your password"
+                                        value={formData.password}
+                                        onChange={handleInputChange}
+                                        className="add-line bg-gray-100 w-full pl-20 pr-20 pt-12 pb-6 rounded-2xl border-2 border-transparent focus:border-blue-500 focus:outline-none transition-colors"
+                                        required
+                                    />
+                                    <span className="absolute left-7 top-1/2 -translate-y-1/2 t-gray-3">
+                                        <Lock size={23} className="t-color-2" />
+                                    </span>
+                                    {/* Vertical line separator for lock icon */}
+                                    <div className="absolute left-16 top-3 bottom-3 w-px bg-color-2"></div>
+                                    <button
+                                        onClick={handlePasswordEye}
+                                        type="button"
+                                        className="absolute right-7 top-1/2 -translate-y-1/2 t-gray-3 hover:t-main transition-colors"
+                                    >
+                                        {showPassword ? (
+                                            <EyeOff size={20} />
+                                        ) : (
+                                            <Eye size={20} />
+                                        )}
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Forgot Password Link */}
+                            <div className="flex justify-between">
+                                <a href="#" className="t-main hover:underline">
+                                    Register
+                                </a>
+
+                                <a
+                                    href="#"
+                                    className=" t-secondary  hover:underline"
+                                >
+                                    Don't have an account?
+                                </a>
+                            </div>
+                        </form>
+
+                        {/* Sign Up Link */}
+                    </div>
+                </div>
+            </div>
+
+            {/* Login Button moved to bottom of page */}
+            <div className="mt-auto pb-9">
+                <div className="mb-8">
+                    <p className="t-secondary text-center">
+                        By continuing, you agree to the{" "}
+                        <a href="" className="t-main">
+                            Terms of Service
+                        </a>
+                        ,{" "}
+                        <a href="" className="t-main">
+                            Terms and Conditions
+                        </a>
+                        , and{" "}
+                        <a href="" className="t-main">
+                            Privacy Policy
+                        </a>
+                    </p>
+                </div>
+                <button
+                    onClick={handleSubmit}
+                    className="w-full bg-main text-white py-6 rounded-2xl font-black text-lg hover:opacity-90 transition-opacity"
+                >
+                    Login
+                </button>
+            </div>
+        </div>
+    );
+};
+
+export default Login;

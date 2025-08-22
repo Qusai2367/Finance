@@ -1,0 +1,59 @@
+@font-face {
+  font-family: "tjbold";
+  src: url("Tajawal-bold.ttf");
+  font-weight: bold;
+}
+@font-face {
+  font-family: "tjnorm";
+  src: url("Tajawal-Regular.ttf");
+  font-weight: normal;
+}
+body {
+  font-size: 100%;
+  font-family: tjnorm;
+}
+.highlight {
+  color: var(--main-color);
+}
+.hero {
+  font-size: 10vh;
+  line-height: 12vh;
+  font-family: tjbold;
+  font-weight: bold;
+}
+.wiz-title {
+  font-size: 6vh;
+  line-height: 7vh;
+  font-weight: bold;
+}
+.set-title {
+  font-size: 3vh;
+  line-height: 3.2vh;
+  font-weight: 700;
+  font-family: tjbold;
+  font-weight: bold;
+}
+.title {
+  font-size:4vh;
+  line-height: 10vh;
+  font-weight: normal;
+}
+
+.body, .important {
+  font-size: 0.95em;
+  line-height 1.9em;
+}
+.important {
+  color: var(--text-color);
+}
+.small {
+  font-size: 0.6em;
+  line-height: 1em;
+  letter-spacing: 1px;
+  text-align: center;
+  max-width: 80vw;
+  margin: 20px auto;
+}
+h4 {
+  font-family: normal;
+}

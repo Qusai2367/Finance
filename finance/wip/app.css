@@ -1,0 +1,152 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0;
+  box-sizing: border-box;
+}
+
+.button {
+  padding: 10px 20px;
+  margin: 10px 20px;
+}
+/*
+.view {
+  text-align: center;
+  padding: 20px;
+}
+*/
+/*------------------------------------colors--------------------------------------*/
+
+:root {
+
+    --main-color: #2969ff; /* primary buuttons, highlighted text, deposit amount*/
+
+    --color2    : #344059; /* input icon color*/
+    --color3    : #080b30; /* botbar icon color*/
+
+    --gray1     : #f7f7f7; /* button secondary bg*/
+    --gray2     : #ececef; /* input bg*/
+    --gray3     : #7f808c; /* input disabled bg*/
+    --gray4     : #555; /* text color, input disabled bg*/
+
+    --green : #3a9325; /* succes, verified badge, balance increase by send*/
+    --greenalt : #36b339; /*alt ffor green*/
+    --red   :#f75555;
+    --red2  :#ffe4e4;
+    --main2 : #dee7fc;
+
+    --history-bar-plus :#8cafff;
+    
+    --view-bg-color: #fff;
+    --text-color   : #000;
+}
+
+p {
+  color: var(--gray3);
+}
+
+
+#title-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 12vh;
+  line-height: 10vh;
+  padding: 4vh 20px 0;
+  z-index: 9999;
+  background-color: #fff;
+}
+.lead, .extra {
+  position: absolute;
+  top: 4vh;
+  width: 8vh;
+  height: 8vh;
+  display: inline-block;/*
+  background-color: green;*/
+}
+.lead {left:20px;}
+.extra {right:0px;}
+.title {
+  text-align: center;/*
+  background-color: pink;*/
+  width: 56vw;
+  z-index: 99999;
+  margin: 0 auto 0;
+}
+#viewport, .view {
+  position: absolute;
+  width: 100%;
+  min-height: 100%;
+  top: 0;
+  left: 0;
+  background-color: var(--view-bg-color);
+}
+#viewport {
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: 100%;
+}
+.view {
+  transition: 0.3s all;
+}
+.titled {padding-top: 14vh!important;}
+
+/*------------------- grid and layout*/
+/*grid*/
+.row::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+[class*="col-"] {
+  /*border: 1px solid red;*/
+  float: left;
+  content: "";
+  display: inline-block;
+}
+.col-1 {width: 25%;}
+.col-2 {width: 50%;}
+.col-3 {width: 75%;}
+.col-4 {width: 100%;}
+
+/*layout classes*/
+.pad20 {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.pad15 {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+.pad10 {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.vpad20 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.vpad15 {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+.vpad10 {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.align-left {text-align: left;}
+.align-right {text-align: right;}
+.align-center {text-align: center;}
+
+.left {float: left;}
+.right {float: right;}
+.center {
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  transform: translate(-50%,-50%);
+}
+
+
