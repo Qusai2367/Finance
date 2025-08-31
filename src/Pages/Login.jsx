@@ -1,59 +1,56 @@
 import { InputContext } from "../Context/InputsContext/InputProvideContext";
 import { RouteContext } from "../Context/RouteContext/RouteContext";
-import { Mail, Lock, Eye, EyeOff } from "feather-icons-react";
+import { Mail, Lock } from "feather-icons-react";
 import Header from "../Components/Header/Header";
 import Forms from "../Components/Forms/Forms";
+import Captions from "../utilities/Captions";
 import { useContext } from "react";
+import { Link } from "react-router";
+import Buttons from "../utilities/Buttons";
 
 const Login = () => {
     // const { showPassword } = useContext(InputProvideContext);
     const { login } = useContext(RouteContext);
      const {
-         showPassword,
          formData,
-         handlePasswordEye,
-         handleInputChange,
+         setFormData,
+         passwordHandleBtn,
      } = useContext(InputContext);
 
-     console.log(handleInputChange);
      
     const handleSubmit = (e) => {
+        // console.log(formData.password, formData.email)
         e.preventDefault();
         login();
     };
 
-    const passwordHandleBtn = () => {
-        return (
-            <button
-                onClick={handlePasswordEye}
-                type="button"
-                className="absolute right-7 top-1/2 -translate-y-1/2 t-gray-3 hover:t-main transition-colors"
-            >
-             
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-            </button>
-        );
-    };
 
     return (
         <div className="spacing min-h-screen flex flex-col">
             <div className="flex-1">
                 <Header caption="Login" />
 
-                <div className="mt-8">
-                    <h1 className="text-3xl font-bold text-black">
-                        Welcome Again!
-                    </h1>
-                    <p className="mt-5 t-secondary leading-6">
-                        To continue you must verify your data. Enter your
-                        credentials to continue.
-                    </p>
+                <div className="mt-15">
+                    <div>
+                        <Captions
+                            welcomeMessage={"Welcome Again!"}
+                            infoData={
+                                "  To continue you must verify your data. Enter your credentials to continue."
+                            }
+                        />
+                    </div>
 
                     <div className="mt-8 flex justify-around flex-col">
                         <form className="space-y-6" onSubmit={handleSubmit}>
                             <Forms
+                                label="Email"
                                 value={formData.email}
-                                onChange={handleInputChange}
+                                onChange={(e) => {
+                                    setFormData({
+                                        ...formData,
+                                        email: e.target.value,
+                                    });
+                                }}
                                 type="email"
                                 name="email"
                                 InputType="Email"
@@ -64,11 +61,16 @@ const Login = () => {
                             />
 
                             <Forms
+                                label="Password"
                                 type="password"
-                                passw
                                 name="password"
                                 value={formData.password}
-                                onChange={handleInputChange}
+                                onChange={(e) => {
+                                    setFormData({
+                                        ...formData,
+                                        password: e.target.value,
+                                    });
+                                }}
                                 InputType="Password"
                                 placeHolder="Enter Your Password"
                                 iconMail={
@@ -78,16 +80,16 @@ const Login = () => {
                             />
 
                             <div className="flex justify-between">
-                                <a href="#" className="t-main hover:underline">
-                                    Register
-                                </a>
-
-                                <a
-                                    href="#"
-                                    className=" t-secondary  hover:underline"
+                                <Link
+                                    to="/register"
+                                    className="t-main hover:underline"
                                 >
+                                    Register
+                                </Link>
+
+                                <div className=" t-secondary  hover:underline">
                                     Don't have an account?
-                                </a>
+                                </div>
                             </div>
                         </form>
 
@@ -114,12 +116,18 @@ const Login = () => {
                         </a>
                     </p>
                 </div>
-                <button
+
+                <Buttons
+              
+                    inputName="Login"
+                    hisFunctionality={handleSubmit}
+                />
+                {/* <button
                     onClick={handleSubmit}
                     className="w-full bg-main text-white py-6 rounded-2xl font-black text-lg hover:opacity-90 transition-opacity"
                 >
                     Login
-                </button>
+                </button> */}
             </div>
         </div>
     );
